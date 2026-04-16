@@ -1,8 +1,32 @@
-% ======================================================================
-% ROI Tissue Composition (ZoomMRSI thresholded & resampled -> Seg grid)
-% Using Medical Imaging Toolbox resampling (medicalVolume + resample)
-% With full diagnostics before/after resampling and mask inspection
-% ======================================================================
+% =========================================================================
+% DS_FINAL.m
+%
+% Purpose:
+%   Quantifies tissue composition within a region of interest (ROI) for
+%   Magnetic Resonance Spectroscopic Imaging (MRSI) data, using tissue
+%   segmentation masks and robust resampling/alignment.
+%
+% Inputs:
+%   - MRSI volume (NIfTI, e.g. zoomMRSI_file)
+%   - ROI mask (NIfTI, e.g. LO_mask_file)
+%   - Tissue segmentation masks (NIfTI, e.g. GM, WM, CSF, subcortical GM)
+%
+% Outputs:
+%   - Resampled MRSI and mask volumes (.nii)
+%   - Intersection mask (.nii)
+%   - Tissue composition table (.csv)
+%   - Diagnostic bar plots (.png)
+%   - All outputs saved in a timestamped results folder
+%
+% Workflow:
+%   1. Load MRSI, ROI, and tissue segmentation NIfTI files.
+%   2. Resample all volumes to the segmentation reference grid.
+%   3. Threshold and binarise masks; compute intersection.
+%   4. Sample and normalise tissue probabilities within the ROI.
+%   5. Save processed volumes, masks, CSV summary, and diagnostic plots.
+%
+%   Edit input file paths and parameters below as needed.
+% =========================================================================
 
 clear; clc;
 
